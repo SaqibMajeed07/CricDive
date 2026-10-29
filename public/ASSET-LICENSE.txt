@@ -1,0 +1,9 @@
+CricDrive original assets
+
+stadium.svg, pitch.svg, ball.svg and the CricDrive icon were created specifically
+for this project. No commercial template or competitor artwork was used.
+You may use, modify and distribute these original assets with CricDrive.
+
+Third-party software retains its own license. Lucide icons use the ISC license.
+DM Sans and Manrope fonts are distributed under the SIL Open Font License.
+Scores, team brands, uploaded media and embedded videos require appropriate rights.

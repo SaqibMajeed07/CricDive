@@ -1,0 +1,2 @@
+import type {Match} from './types';
+export function homeMatches(matches:Match[]){const live=matches.filter(m=>m.status==='live');const recent=matches.filter(m=>m.status==='completed').sort((a,b)=>Date.parse(b.startsAt)-Date.parse(a.startsAt)).slice(0,2);const upcoming=matches.filter(m=>m.status==='upcoming').sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt));return[...live,...recent,...upcoming].slice(0,4);}

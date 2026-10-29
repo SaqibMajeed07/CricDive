@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.tools/
+.env*
+!.env.production.example
+LOCAL-ACCESS.txt
+*.log
+*.tsbuildinfo
+public/uploads/
+release/
+*.bak
+*.code-workspace

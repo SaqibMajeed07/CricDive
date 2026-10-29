@@ -1,0 +1,5 @@
+import {query} from '@/lib/db';
+import {siteUrl} from '@/lib/site';
+export const dynamic='force-dynamic';
+const xml=(s:string)=>s.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]!));
+export async function GET(){const rows=await query<{slug:string;title:string;excerpt:string;publishedAt:Date}>('SELECT TOP 50 slug,title,excerpt,publishedAt FROM Articles WHERE status=\'published\' ORDER BY publishedAt DESC');const body=`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>CricDive</title><link>${xml(siteUrl)}</link><description>Cricket stories from CricDive</description><language>en</language>${rows.map(a=>`<item><title>${xml(a.title)}</title><link>${xml(`${siteUrl}/news/${a.slug}`)}</link><guid>${xml(`${siteUrl}/news/${a.slug}`)}</guid><description>${xml(a.excerpt)}</description><pubDate>${new Date(a.publishedAt).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`;return new Response(body,{headers:{'Content-Type':'application/rss+xml; charset=utf-8','Cache-Control':'public, max-age=300'}})}
